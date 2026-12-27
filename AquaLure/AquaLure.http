@@ -1,0 +1,6 @@
+@AquaLure_HostAddress = http://localhost:5218
+
+GET {{AquaLure_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
