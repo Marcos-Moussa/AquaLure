@@ -1,4 +1,5 @@
 ﻿using AquaLure.Data;
+using AquaLure.DTOs;
 using AquaLure.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -32,14 +33,24 @@ namespace AquaLure.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreateProductAsync(Product product)
+        public async Task<ActionResult> CreateProductAsync(CreateProductDTO dto)
         {
-            if (await _db.Products.AnyAsync(p => p.Slug == product.Slug || p.Code == product.Code))
+            if (await _db.Products.AnyAsync(p => p.Slug == dto.Slug || p.Code == dto.Code))
             {
                 return Conflict("السلج او الكود موجود اوريدي");
             }
 
-            product.Id = 0;
+            var product = new Product
+            {
+                Code = dto.Code,
+                Slug = dto.Slug,
+                Name = dto.Name,
+                Brand = dto.Brand,
+                Stages = dto.Stages,
+                Price = dto.Price,
+                Stock = dto.Stock
+            };
+
             _db.Products.Add(product);
             await _db.SaveChangesAsync();
 
